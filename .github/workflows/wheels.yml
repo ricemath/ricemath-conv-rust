@@ -50,7 +50,10 @@ jobs:
           working-directory: python
           manylinux: auto
           # Linux: the C library is built in the manylinux container, so it links the same glibc.
-          before-script-linux: ${{ env.CAPI_BUILD }}
+          before-script-linux: >-
+            cargo build --release --locked -p ricemath-conv-capi --manifest-path ../Cargo.toml &&
+            mkdir -p pyrmathconv/_lib &&
+            cp ../target/release/${{ matrix.lib }} pyrmathconv/_lib/
           args: --release --locked --out ../wheelhouse
       - name: Install the wheel and replay the fixture results through the pyo3 module
         shell: bash

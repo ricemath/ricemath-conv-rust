@@ -34,7 +34,7 @@ def test_installed_wheel_uses_compiled_module() -> None:
     """
     path = Path(_native_pyo3.__file__ or "")
     assert path.parent == Path(rc.__file__ or "").parent, path
-    assert ".abi3." in path.name, path
+    assert path.suffix == ".pyd" or ".abi3." in path.name, path
     assert path.suffix in {".so", ".pyd"}, path
     assert REPO / "python" not in path.parents, f"{path} is the source tree, not the wheel"
     for name in _functions.PUBLIC:
